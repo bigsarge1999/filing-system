@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BGT Job Hunter – Remote Logistics Consulting</title>
+<style>
+:root{--bg:#0b1a12;--panel:#12261a;--panel2:#183322;--line:#2a4a35;--text:#e6efe8;--mute:#93ad9b;--accent:#f2b705;--ok:#4cc27a;--bad:#e5664f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+header{padding:18px 20px;border-bottom:3px solid var(--accent);background:var(--panel);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{margin:0;font:700 1.4rem "Arial Black",Impact,sans-serif;letter-spacing:.5px}
+h2{margin:0 0 10px;font:700 1.1rem "Arial Black",sans-serif;color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+button,select,input,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:8px 12px}
+button{cursor:pointer;font-weight:700}
+button.go{background:var(--accent);color:#1a1400;border-color:var(--accent);font-size:1.05rem;padding:10px 20px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 6px 4px 12px;display:inline-flex;gap:6px;align-items:center;font-size:.9rem}
+.chip button{border:0;background:none;padding:0 6px;color:var(--mute)}
+.chip{border-color:var(--accent);background:#2b3a10}
+.chip .pick{color:var(--text);padding:0 4px}
+.chip.off{border-color:var(--line);background:var(--panel2);opacity:.5}
+.chip.off .pick{text-decoration:line-through}
+.links a{display:inline-block;background:var(--panel2);border:1px solid var(--line);padding:6px 12px;border-radius:5px;text-decoration:none;font-size:.92rem}
+.job{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:4px}
+.job:first-child{border-top:0}
+.job h3{margin:0;font-size:1.02rem}
+.meta{color:var(--mute);font-size:.88rem}
+.score{color:#1a1400;background:var(--accent);border-radius:4px;padding:0 6px;font-weight:700;font-size:.8rem}
+.tag{border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:.78rem;color:var(--mute)}
+.status{font-size:.9rem;color:var(--mute)}.status b{color:var(--ok)}.status i{color:var(--bad);font-style:normal}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.col{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:80px}
+.col h4{margin:0 0 6px;font-size:.9rem;color:var(--mute)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:8px;margin-bottom:8px;font-size:.88rem;display:grid;gap:4px}
+.card textarea{width:100%;font-size:.82rem;padding:4px 6px;min-height:44px}
+.card select{padding:3px 6px;font-size:.82rem}
+.empty{color:var(--mute);font-style:italic}
+#who{font-size:.85rem;color:var(--mute)}
+ [hidden]{display:none!important}
+.tabs{display:flex;gap:6px;padding:10px 16px 0;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs button{border-radius:6px 6px 0 0;border-bottom:0;background:var(--bg)}
+.tabs button[aria-selected=true]{background:var(--accent);color:#1a1400;border-color:var(--accent)}
+.paper{background:#fff;color:#111;padding:28px;border-radius:4px;font:14px/1.5 Georgia,serif}
+.paper h1{font:700 22px Georgia,serif;margin:0 0 4px;color:#14351f}
+.paper h2{font:700 16px Georgia,serif;color:#14351f;border-bottom:2px solid #14351f;padding-bottom:3px;margin:18px 0 8px}
+.paper table{border-collapse:collapse;width:100%;font-size:13px}
+.paper th{background:#14351f;color:#fff;text-align:left;padding:5px 7px}
+.paper td{border:1px solid #bbb;padding:5px 7px;vertical-align:top}
+.paper a{color:#14351f}.paper .sub{color:#555;margin:0}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;width:100%;padding:0}}
+@media(max-width:600px){h1{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BGT Job Hunter: Remote Logistics Consulting</h1>
+  <div class="row"><span id="who">Saving on this device only</span><button id="signBtn" type="button">Sign in with Google</button></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button type="button" role="tab" id="tabHuntBtn" aria-selected="true">Job hunt</button>
+  <button type="button" role="tab" id="tabReportBtn" aria-selected="false">Report</button>
+</nav>
+<main id="tabHunt">
+  <section>
+    <h2>1. Search terms</h2>
+    <p class="meta" style="margin:0 0 8px">Tap a term to turn it on or off. Gold means the agent uses it.</p>
+    <div class="row" id="chips" style="margin-bottom:10px"></div>
+    <div class="row">
+      <input id="newKw" placeholder="Add a search term" aria-label="Add a search term" style="flex:1;min-width:180px">
+      <button id="addKw" type="button">Add term</button>
+      <button id="allOn" type="button">Select all</button>
+      <button id="allOff" type="button">Clear all</button>
+      <button id="resetKw" type="button">Reset terms</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Run the agent</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="go" id="run" type="button">Find jobs now</button>
+      <label class="row" style="gap:6px"><input type="checkbox" id="onlyNew"> Hide jobs I already saved</label>
+      <label class="row" style="gap:6px">Min score <select id="minScore"><option selected>1</option><option>3</option><option>5</option><option>8</option></select></label>
+    </div>
+    <div class="status" id="status">Ready. The agent checks Remotive, Arbeitnow and RemoteOK, scores each listing against your search terms, and removes duplicates.</div>
+    <div id="results" style="margin-top:8px"></div>
+  </section>
+
+  <section>
+    <h2>3. Search the big boards yourself</h2>
+    <p class="meta" style="margin-top:0">These open a live search for each of your terms. LinkedIn, Indeed and others block automated pulls, so one tap gets you the freshest listings.</p>
+    <div class="links" id="boards"></div>
+  </section>
+
+  <section>
+    <h2>4. Application tracker</h2>
+    <div class="row" style="margin-bottom:10px">
+      <input id="mName" placeholder="Job title / company" aria-label="Job title and company" style="flex:2;min-width:200px">
+      <input id="mUrl" placeholder="Link (optional)" aria-label="Link" style="flex:2;min-width:160px">
+      <button id="mAdd" type="button">Add manually</button>
+    </div>
+    <div class="cols" id="board"></div>
+  </section>
+</main>
+
+<main id="tabReport" hidden>
+  <section>
+    <h2>Generate a report</h2>
+    <div class="row" style="margin-bottom:10px">
+      <input id="rTitle" value="Remote Logistics Consulting Job Search Report" aria-label="Report title" style="flex:2;min-width:240px">
+      <input id="rName" placeholder="Prepared for (name)" aria-label="Prepared for" style="flex:1;min-width:160px">
+      <label class="row" style="gap:6px">Top matches <select id="rTop"><option>10</option><option selected>15</option><option>25</option><option>50</option></select></label>
+    </div>
+    <div class="row">
+      <button class="go" id="rGen" type="button">Generate report</button>
+      <button id="rPrint" type="button">Print / Save as PDF</button>
+      <button id="rWord" type="button">Download Word file</button>
+      <button id="rCopy" type="button">Copy as text</button>
+    </div>
+    <div class="status" id="rStatus" style="margin-top:8px"></div>
+  </section>
+  <div class="paper" id="rOut"><p class="sub">Tap Generate report. It pulls from your search terms, your tracker and the latest agent run.</p></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// ---- Firebase: paste your project config here to sync across devices. Leave as-is to save on this device only.
+const FIREBASE_CONFIG = { apiKey:"YOUR_API_KEY", authDomain:"YOUR_PROJECT.firebaseapp.com", projectId:"YOUR_PROJECT" };
+
+const DEFAULT_KW = ["logistics consultant","supply chain consultant","transportation consultant","freight consultant","logistics analyst","fleet operations","logistics advisor","3PL","carrier relations","logistics operations manager"];
+const STATUSES = ["Saved","Applied","Interview","Offer","Closed"];
+const BOARDS = [
+  ["LinkedIn", k=>`https://www.linkedin.com/jobs/search/?keywords=${k}&f_WT=2`],
+  ["Indeed", k=>`https://www.indeed.com/jobs?q=${k}&sc=0kf%3Aattr(DSQF7)%3B`],
+  ["Google Jobs", k=>`https://www.google.com/search?q=${k}+remote&ibp=htl;jobs`],
+  ["FlexJobs", k=>`https://www.flexjobs.com/search?search=${k}&location=`],
+  ["Upwork", k=>`https://www.upwork.com/nx/search/jobs/?q=${k}`],
+  ["We Work Remotely", k=>`https://weworkremotely.com/remote-jobs/search?term=${k}`],
+  ["ZipRecruiter", k=>`https://www.ziprecruiter.com/jobs-search?search=${k}&location=Remote`],
+  ["Glassdoor", k=>`https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${k}&remoteWorkType=1`]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let kws = [], off = [], tracker = [], user = null, db = null, fbOn = false;
+
+function lsGet(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+// ---- Storage (Firestore if signed in, else this device)
+async function persist(){
+  lsSet("bgt_kws",kws); lsSet("bgt_off",off); lsSet("bgt_tracker",tracker);
+  if(fbOn && user){
+    try{ await db.collection("jobHunter").doc(user.uid).set({kws,off,tracker}); }catch(e){ setStatus(`<i>Cloud save failed: ${esc(e.message)}. Saved on this device.</i>`); }
+  }
+}
+async function loadCloud(){
+  try{
+    const d = await db.collection("jobHunter").doc(user.uid).get();
+    if(d.exists){ kws = d.data().kws||kws; off = d.data().off||off; tracker = d.data().tracker||tracker; }
+    else await persist();
+  }catch(e){ setStatus(`<i>Cloud load failed: ${esc(e.message)}</i>`); }
+  renderAll();
+}
+function initFirebase(){
+  if(FIREBASE_CONFIG.apiKey==="YOUR_API_KEY"){ $("signBtn").style.display="none"; return; }
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); fbOn = true;
+    firebase.auth().onAuthStateChanged(u=>{
+      user = u;
+      $("who").textContent = u ? `Signed in: ${u.email}` : "Saving on this device only";
+      $("signBtn").textContent = u ? "Sign out" : "Sign in with Google";
+      if(u) loadCloud();
+    });
+  }catch(e){ $("signBtn").style.display="none"; }
+}
+$("signBtn").onclick = ()=>{
+  if(!fbOn) return;
+  if(user) firebase.auth().signOut();
+  else firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>setStatus(`<i>Sign-in failed: ${esc(e.message)}</i>`));
+};
+
+// ---- Search terms
+const active = ()=>kws.filter(k=>!off.includes(k));
+function renderKw(){
+  $("chips").innerHTML = kws.map((k,i)=>`<span class="chip${off.includes(k)?" off":""}"><button class="pick" type="button" data-pick="${i}" aria-pressed="${!off.includes(k)}">${esc(k)}</button><button type="button" data-i="${i}" aria-label="Remove ${esc(k)}">×</button></span>`).join("") || '<span class="empty">No terms. Add one below.</span>';
+  $("chips").querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{ const k=kws[+b.dataset.pick]; off = off.includes(k)?off.filter(x=>x!==k):off.concat(k); persist(); renderAll(); });
+  $("chips").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{ kws.splice(+b.dataset.i,1); persist(); renderAll(); });
+  $("boards").innerHTML = BOARDS.map(([n,f])=>`<span class="row" style="margin-bottom:6px"><b style="min-width:120px">${n}</b>${active().slice(0,6).map(k=>`<a target="_blank" rel="noopener" href="${f(encodeURIComponent(k))}">${esc(k)}</a>`).join("")}</span>`).join("") || '<span class="empty">Add a search term to get board links.</span>';
+  $("boards").className = "";
+}
+$("addKw").onclick = ()=>{ const v=$("newKw").value.trim(); if(v && !kws.includes(v)){ kws.push(v); $("newKw").value=""; persist(); renderAll(); } };
+$("newKw").onkeydown = e=>{ if(e.key==="Enter") $("addKw").click(); };
+$("allOn").onclick = ()=>{ off=[]; persist(); renderAll(); };
+$("allOff").onclick = ()=>{ off=[...kws]; persist(); renderAll(); };
+$("resetKw").onclick = ()=>{ kws=[...DEFAULT_KW]; off=[]; persist(); renderAll(); };
+
+// ---- The agent
+const setStatus = h => $("status").innerHTML = h;
+const strip = h => String(h||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
+async function getJson(url){
+  try{ const r = await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status); return await r.json(); }
+  catch(e){
+    // Direct request blocked (usually CORS): retry through a public relay
+    const r2 = await fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(url));
+    if(!r2.ok) throw new Error("blocked, relay HTTP "+r2.status);
+    return r2.json();
+  }
+}
+
+const SOURCES = [
+  { name:"Remotive", async pull(){
+      const seen = {}, out = [];
+      const terms = ["logistics","supply chain","transportation","freight","operations consultant"];
+      for(const t of terms){
+        const d = await getJson(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(t)}&limit=60`);
+        (d.jobs||[]).forEach(j=>{ if(!seen[j.id]){ seen[j.id]=1; out.push({title:j.title,company:j.company_name,url:j.url,loc:j.candidate_required_location,date:j.publication_date,text:strip(j.description).slice(0,1500),pay:j.salary,type:j.job_type}); } });
+      }
+      return out; } },
+  { name:"Arbeitnow", async pull(){
+      const d = await getJson("https://www.arbeitnow.com/api/job-board-api");
+      return (d.data||[]).filter(j=>j.remote).map(j=>({title:j.title,company:j.company_name,url:j.url,loc:j.location||"Remote",date:j.created_at?new Date(j.created_at*1000).toISOString():"",text:strip(j.description).slice(0,1500),pay:"",type:(j.job_types||[]).join(", ")})); } },
+  { name:"RemoteOK", async pull(){
+      const d = await getJson("https://remoteok.com/api");
+      return d.filter(j=>j.position).map(j=>({title:j.position,company:j.company,url:j.url,loc:j.location||"Remote",date:j.date,text:strip(j.description).slice(0,1500)+" "+(j.tags||[]).join(" "),pay:j.salary_min?`$${j.salary_min}-${j.salary_max}`:"",type:""})); } }
+];
+
+function score(job){
+  const t = job.title.toLowerCase(), x = (job.text||"").toLowerCase(); let s = 0;
+  active().forEach(k=>{
+    const words = k.toLowerCase().split(/\s+/).filter(w=>w.length>2);
+    if(t.includes(k.toLowerCase())) s += 5;
+    else if(words.length && words.every(w=>t.includes(w))) s += 4;
+    else if(words.some(w=>t.includes(w))) s += 1;
+    if(x.includes(k.toLowerCase())) s += 1;
+  });
+  if(/consult|advis|analyst|strategist/.test(t)) s += 2;
+  if(/logistic|supply chain|freight|transport|fleet|carrier|dispatch|3pl/.test(t)) s += 2;
+  return s;
+}
+
+let lastResults = [], lastRun = false;
+$("run").onclick = async ()=>{
+  if(!active().length){ setStatus("<i>Tap at least one search term to select it.</i>"); return; }
+  $("run").disabled = true; lastRun = true; setStatus("Agent running…"); $("results").innerHTML = "";
+  const report = []; let all = [];
+  await Promise.all(SOURCES.map(async s=>{
+    try{ const jobs = await s.pull(); all = all.concat(jobs.map(j=>({...j,source:s.name}))); report.push(`<b>${s.name}</b> ${jobs.length} listings`); }
+    catch(e){ report.push(`<i>${s.name} failed (${esc(e.message)})</i>`); }
+  }));
+  const seen = new Set();
+  lastResults = all.map(j=>({...j,score:score(j)})).filter(j=>{
+    const key = (j.title+"|"+j.company).toLowerCase(); if(seen.has(key)) return false; seen.add(key); return true;
+  }).sort((a,b)=>b.score-a.score||String(b.date).localeCompare(String(a.date)));
+  const shown = lastResults.filter(j=>j.score>=+$("minScore").value).length;
+  setStatus(report.join(" · ") + ` · ${lastResults.length} unique, ${shown} match your terms · checked ${new Date().toLocaleTimeString()}`);
+  $("run").disabled = false; renderResults();
+};
+["onlyNew","minScore"].forEach(id=>$(id).onchange=renderResults);
+
+function renderResults(){
+  const min = +$("minScore").value, savedUrls = new Set(tracker.map(t=>t.url).filter(Boolean));
+  const list = lastResults.filter(j=>j.score>=min && !($("onlyNew").checked && savedUrls.has(j.url))).slice(0,60);
+  if(!lastResults.length){ $("results").innerHTML = lastRun ? '<p class="empty">No listings came back. Check the status line above for which sources failed, then use the board links in section 3.</p>' : ""; return; }
+  $("results").innerHTML = list.length ? list.map((j,i)=>`<div class="job">
+    <h3><span class="score">${j.score}</span> <a target="_blank" rel="noopener" href="${esc(j.url)}">${esc(j.title)}</a></h3>
+    <div class="meta">${esc(j.company)} · ${esc(j.loc||"Remote")}${j.pay?" · "+esc(j.pay):""}${j.date?" · posted "+esc(String(j.date).slice(0,10)):""} <span class="tag">${esc(j.source)}</span></div>
+    <div class="row"><button type="button" data-save="${i}">${savedUrls.has(j.url)?"Saved":"Save to tracker"}</button></div></div>`).join("")
+    : '<p class="empty">Nothing at this score. Lower the minimum score or add search terms.</p>';
+  $("results").querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{
+    const j = list[+b.dataset.save]; if(tracker.some(t=>t.url===j.url)) return;
+    tracker.push({id:Date.now()+Math.random(),name:`${j.title}, ${j.company}`,url:j.url,status:"Saved",notes:"",added:new Date().toISOString().slice(0,10)});
+    persist(); renderAll();
+  });
+}
+
+// ---- Tracker
+function renderBoard(){
+  $("board").innerHTML = STATUSES.map(st=>{
+    const items = tracker.filter(t=>t.status===st);
+    return `<div class="col"><h4>${st} (${items.length})</h4>${items.map(t=>`<div class="card">
+      <b>${t.url?`<a target="_blank" rel="noopener" href="${esc(t.url)}">${esc(t.name)}</a>`:esc(t.name)}</b>
+      <span class="meta">Added ${esc(t.added)}</span>
+      <select data-id="${t.id}" aria-label="Status for ${esc(t.name)}">${STATUSES.map(s=>`<option${s===t.status?" selected":""}>${s}</option>`).join("")}</select>
+      <textarea data-note="${t.id}" placeholder="Notes, contact, follow-up date" aria-label="Notes">${esc(t.notes)}</textarea>
+      <button type="button" data-del="${t.id}">Remove</button></div>`).join("")||'<span class="empty">Empty</span>'}</div>`;
+  }).join("");
+  const find = id => tracker.find(t=>String(t.id)===id);
+  $("board").querySelectorAll("select").forEach(s=>s.onchange=()=>{ find(s.dataset.id).status=s.value; persist(); renderBoard(); });
+  $("board").querySelectorAll("textarea").forEach(a=>a.onchange=()=>{ find(a.dataset.note).notes=a.value; persist(); });
+  $("board").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ tracker=tracker.filter(t=>String(t.id)!==b.dataset.del); persist(); renderAll(); });
+}
+$("mAdd").onclick = ()=>{
+  const n=$("mName").value.trim(); if(!n) return;
+  tracker.push({id:Date.now()+Math.random(),name:n,url:$("mUrl").value.trim(),status:"Saved",notes:"",added:new Date().toISOString().slice(0,10)});
+  $("mName").value=""; $("mUrl").value=""; persist(); renderAll();
+};
+
+function renderAll(){ renderKw(); renderResults(); renderBoard(); }
+
+// ---- Tabs
+function showTab(t){
+  const r = t==="report";
+  $("tabHunt").hidden = r; $("tabReport").hidden = !r;
+  $("tabHuntBtn").setAttribute("aria-selected",!r); $("tabReportBtn").setAttribute("aria-selected",r);
+  if(r) buildReport();
+}
+$("tabHuntBtn").onclick = ()=>showTab("hunt");
+$("tabReportBtn").onclick = ()=>showTab("report");
+
+// ---- Report
+function buildReport(){
+  const now = new Date(), n = +$("rTop").value, who = $("rName").value.trim();
+  const savedUrls = new Set(tracker.map(t=>t.url).filter(Boolean));
+  const top = lastResults.filter(j=>!savedUrls.has(j.url)).slice(0,n);
+  const link = u => u ? `<a href="${esc(u)}">Open</a>` : "";
+  const counts = STATUSES.map(st=>`<td><b>${tracker.filter(t=>t.status===st).length}</b></td>`).join("");
+  $("rOut").innerHTML = `
+    <h1>${esc($("rTitle").value)}</h1>
+    <p class="sub">${who?`Prepared for ${esc(who)} · `:""}${now.toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"})}</p>
+    <h2>Search terms</h2>
+    <p><b>Active:</b> ${active().map(esc).join(", ")||"none"}<br>${off.length?`<b>Turned off:</b> ${off.map(esc).join(", ")}`:""}</p>
+    <h2>Pipeline summary</h2>
+    <table><tr>${STATUSES.map(s=>`<th>${s}</th>`).join("")}</tr><tr>${counts}</tr></table>
+    <h2>Application tracker (${tracker.length})</h2>
+    ${tracker.length?`<table><tr><th>Job</th><th>Status</th><th>Added</th><th>Link</th><th>Notes</th></tr>${tracker.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.status)}</td><td>${esc(t.added)}</td><td>${link(t.url)}</td><td>${esc(t.notes)}</td></tr>`).join("")}</table>`:"<p>No jobs saved yet.</p>"}
+    <h2>Top matches from the latest agent run</h2>
+    ${top.length?`<table><tr><th>Score</th><th>Job</th><th>Company</th><th>Location / pay</th><th>Posted</th><th>Source</th><th>Link</th></tr>${top.map(j=>`<tr><td>${j.score}</td><td>${esc(j.title)}</td><td>${esc(j.company)}</td><td>${esc(j.loc||"Remote")}${j.pay?" · "+esc(j.pay):""}</td><td>${esc(String(j.date||"").slice(0,10))}</td><td>${esc(j.source)}</td><td>${link(j.url)}</td></tr>`).join("")}</table>`:"<p>No agent results yet. Run the agent on the Job hunt tab, then regenerate.</p>"}
+    <h2>Board searches</h2>
+    <p>${BOARDS.map(([nm,f])=>`<b>${nm}:</b> ${active().slice(0,3).map(k=>`<a href="${f(encodeURIComponent(k))}">${esc(k)}</a>`).join(", ")}`).join("<br>")}</p>`;
+  $("rStatus").textContent = `Report built ${now.toLocaleTimeString()}.`;
+}
+$("rGen").onclick = buildReport;
+$("rPrint").onclick = ()=>{ buildReport(); window.print(); };
+$("rWord").onclick = ()=>{
+  buildReport();
+  const css = "body{font-family:Georgia,serif;font-size:11pt}h1{color:#14351f}h2{color:#14351f;border-bottom:2px solid #14351f}table{border-collapse:collapse;width:100%}th{background:#14351f;color:#fff;text-align:left;padding:4px}td{border:1px solid #999;padding:4px;vertical-align:top}";
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>${css}</style></head><body>${$("rOut").innerHTML}</body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff",html],{type:"application/msword"}));
+  a.download = "job-search-report-"+new Date().toISOString().slice(0,10)+".doc"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$("rCopy").onclick = async ()=>{
+  buildReport();
+  try{ await navigator.clipboard.writeText($("rOut").innerText); $("rStatus").textContent = "Copied to clipboard."; }
+  catch(e){ $("rStatus").textContent = "Copy was blocked. Select the report text and copy it by hand."; }
+};
+kws = lsGet("bgt_kws",[...DEFAULT_KW]); off = lsGet("bgt_off",[]); tracker = lsGet("bgt_tracker",[]);
+renderAll(); initFirebase();
+</script>
+</body>
+</html>
